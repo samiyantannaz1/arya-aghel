@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import AboutView from "@/components/AboutView";
+import { projects, type Img } from "@/data/projects";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Full cycle studio of design and architecture. Meet Arya Aghel and the studio.",
+};
+
+// عکس‌های عمودی پروژه‌ها (حداکثر ۲ عکس از هر پروژه)
+function portraitImages(limit: number): Img[] {
+  const result: Img[] = [];
+  const seen = new Set<string>();
+
+  for (const project of projects) {
+    const pool = [
+      ...project.home,
+      project.cover,
+      ...project.gallery.flatMap((block) => block.columns.flat()),
+    ].filter((img): img is Img => Boolean(img));
+
+    const portraits = pool
+      .filter((img) => img.height > img.width && !seen.has(img.src))
+      .slice(0, 2);
+
+    portraits.forEach((img) => seen.add(img.src));
+    result.push(...portraits);
+    if (result.length >= limit) break;
+  }
+
+  return result.slice(0, limit);
+}
+
+export default function AboutPage() {
+  return <AboutView gallery={portraitImages(12)} />;
+}
