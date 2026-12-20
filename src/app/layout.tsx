@@ -29,8 +29,7 @@ export const metadata: Metadata = {
 };
 
 // قبل از رندر، زبان ذخیره‌شده را روی <html> می‌گذارد تا جهت صفحه نپرد
-const initLang = `try{if(localStorage.getItem("lang")==="fa"){var h=document.documentElement;h.lang="fa";h.dir="rtl"}}catch(e){}`;
-
+const initLang = `document.documentElement.lang="en";document.documentElement.dir="ltr";`;
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {

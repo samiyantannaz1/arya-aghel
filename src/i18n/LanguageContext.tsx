@@ -44,13 +44,7 @@ export function LanguageProvider({
   // رندر اول همیشه پیش‌فرض است (برای جلوگیری از hydration mismatch)
   const [lang, setLangState] = useState<Lang>(defaultLang);
 
-  // قبل از اولین paint، انتخاب ذخیره‌شده را می‌خوانیم تا انگلیسی نپرد
-  useIsoLayoutEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === "en" || saved === "fa") setLangState(saved);
-    } catch {}
-  }, []);
+ 
 
   useIsoLayoutEffect(() => {
     document.documentElement.lang = lang;
