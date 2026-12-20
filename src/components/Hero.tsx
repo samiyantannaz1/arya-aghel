@@ -1,3 +1,4 @@
+﻿
 "use client";
 
 import Image from "next/image";
@@ -5,13 +6,11 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/i18n/LanguageContext";
 
-const DISPLAY_TIME = 5000; // مدت نمایش هر عکس
-const TRANSITION_TIME = 1000; // مدت تعویض
+const DISPLAY_TIME = 5000;
+const TRANSITION_TIME = 1000;
 
-// 0 = لوگوی وسط، 1 = لوگو پرواز می‌کند، 2 = هیرو باز می‌شود، 3 = تمام
 type Stage = 0 | 1 | 2 | 3;
 
-// انیمیشن شروع فقط یک بار در هر بازدید
 let introPlayed = false;
 
 function Layer({
@@ -43,23 +42,55 @@ function Layer({
   );
 }
 
-export default function Hero({ images }: { images: string[] }) {
+export default function Hero({
+  images,
+  mobileImages,
+}: {
+  images: string[];
+  mobileImages?: string[];
+}) {
   const { d } = useLang();
+
   const heroRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLSpanElement>(null);
 
   const [stage, setStage] = useState<Stage>(introPlayed ? 3 : 0);
   const [current, setCurrent] = useState(0);
   const [next, setNext] = useState<number | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  const activeImages =
+    isMobile && mobileImages?.length ? mobileImages : images;
+
+  const currentIndex =
+    activeImages.length > 0 ? current % activeImages.length : 0;
+
+  const nextIndex =
+    next !== null && activeImages.length > 0
+      ? next % activeImages.length
+      : null;
 
   const open = stage >= 2;
   const line2 = d.hero.line2;
 
-  // انیمیشن شروع: لوگو وسط صفحه، بعد پرواز به Navbar، بعد باز شدن هیرو
+  // تشخیص اندازه صفحه
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+
+    const update = () => setIsMobile(media.matches);
+
+    update();
+    media.addEventListener("change", update);
+
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  // انیمیشن شروع لوگو
   useEffect(() => {
     if (introPlayed) return;
 
     const root = document.documentElement;
+
     const finish = () => {
       introPlayed = true;
       delete root.dataset.intro;
@@ -80,17 +111,27 @@ export default function Hero({ images }: { images: string[] }) {
       const desktop = document
         .getElementById("site-logo")
         ?.getBoundingClientRect();
+
       const target =
         desktop && desktop.width > 0
           ? desktop
-          : document.getElementById("site-logo-mobile")?.getBoundingClientRect();
+          : document
+              .getElementById("site-logo-mobile")
+              ?.getBoundingClientRect();
+
       if (!target || target.width === 0) return;
 
       const scale = target.width / logo.offsetWidth;
+
       const dx =
-        target.left + target.width / 2 - document.documentElement.clientWidth / 2;
+        target.left +
+        target.width / 2 -
+        document.documentElement.clientWidth / 2;
+
       const dy =
-        target.top + target.height / 2 - document.documentElement.clientHeight / 2;
+        target.top +
+        target.height / 2 -
+        document.documentElement.clientHeight / 2;
 
       logo.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) perspective(900px) rotateX(0deg) scale(${scale})`;
     };
@@ -100,7 +141,9 @@ export default function Hero({ images }: { images: string[] }) {
         setStage(1);
         flyLogo();
       }, 700),
+
       setTimeout(() => setStage(2), 1500),
+
       setTimeout(finish, 2600),
     ];
 
@@ -110,18 +153,24 @@ export default function Hero({ images }: { images: string[] }) {
     };
   }, []);
 
-  // تعویض خودکار عکس‌ها
+  // تعویض خودکار تصاویر
   useEffect(() => {
-    if (stage < 3 || images.length < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (stage < 3 || activeImages.length < 2) return;
 
-    const target = (current + 1) % images.length;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const target = (currentIndex + 1) % activeImages.length;
+
     const preload = new window.Image();
-    preload.src = images[target];
+    preload.src = activeImages[target];
 
     let finish: ReturnType<typeof setTimeout> | undefined;
+
     const start = setTimeout(() => {
       setNext(target);
+
       finish = setTimeout(() => {
         setCurrent(target);
         setNext(null);
@@ -132,35 +181,42 @@ export default function Hero({ images }: { images: string[] }) {
       clearTimeout(start);
       if (finish) clearTimeout(finish);
     };
-  }, [current, images, stage]);
+  }, [currentIndex, activeImages, stage]);
 
-  // پیشرفت اسکرول (--s) برای انیمیشن‌های CSS
+  // پیشرفت اسکرول برای انیمیشن‌های CSS
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
 
     let frame = 0;
+
     const update = () => {
       frame = 0;
+
       const s = Math.min(window.scrollY / window.innerHeight, 3);
       hero.style.setProperty("--s", s.toFixed(3));
     };
+
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
     update();
+
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
     return () => {
       if (frame) cancelAnimationFrame(frame);
+
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
   }, []);
 
-  const layers = [current, next].filter((i): i is number => i !== null);
+  const layers = [currentIndex, nextIndex].filter(
+    (i): i is number => i !== null
+  );
 
   return (
     <>
@@ -173,7 +229,7 @@ export default function Hero({ images }: { images: string[] }) {
             ref={logoRef}
             className="hero-intro-logo metallic-logo block font-bold uppercase"
           >
-            {d.site.name}
+            {"ARYA AGHEL"}
           </span>
         </div>
       )}
@@ -184,12 +240,12 @@ export default function Hero({ images }: { images: string[] }) {
         aria-label={d.hero.aria}
       >
         <div className="hero-media" aria-hidden="true">
-          {images.length > 0 &&
+          {activeImages.length > 0 &&
             layers.map((index) => (
               <Layer
                 key={index}
-                src={images[index]}
-                enter={index === next}
+                src={activeImages[index]}
+                enter={index === nextIndex}
                 priority={index === 0}
               />
             ))}
@@ -202,16 +258,17 @@ export default function Hero({ images }: { images: string[] }) {
           <div className="hero-line" aria-hidden="true" />
           <div className="hero-diag" aria-hidden="true" />
 
-          {/* دایره Send request */}
           <div className="hero-cta-pos">
             <Link href="/contact#inquiry" className="hero-cta group">
               <span className="hero-cta-ring" aria-hidden="true" />
+
               <span className="hero-cta-label">
                 <span className="hero-shine">
                   {d.hero.cta1}
                   <br />
                   {d.hero.cta2}
                 </span>
+
                 <svg
                   viewBox="0 0 20 10"
                   aria-hidden="true"
@@ -230,6 +287,7 @@ export default function Hero({ images }: { images: string[] }) {
 
           <h1 className="hero-title">
             <span className="hero-title-1">{d.hero.line1}</span>
+
             <span className="hero-title-2">
               {line2.pre && <>{line2.pre} </>}
               <em>{line2.accent}</em>

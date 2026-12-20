@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useLang } from "@/i18n/LanguageContext";
@@ -49,7 +49,7 @@ export default function StudioVision({ image }: { image: string | null }) {
                   {image ? (
                     <Image
                       src={image}
-                      alt={d.site.name}
+                      alt={"ARYA AGHEL"}
                       fill
                       sizes="(max-width: 768px) 80vw, 420px"
                       className="object-cover"

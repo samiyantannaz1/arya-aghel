@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +7,6 @@ import type { Img } from "@/data/projects";
 import BorderDrawButton from "./BorderDrawButton";
 import Container from "./Container";
 import Floating from "./Floating";
-import Marquee from "./Marquee";
 import Placeholder from "./Placeholder";
 import Reveal from "./Reveal";
 
@@ -246,11 +245,7 @@ export default function FeaturedProjects({
         {projects.map((project, index) => (
           <div key={project.slug}>
             <ProjectRow project={project} index={index} />
-            {(index + 1) % 2 === 0 && index < projects.length - 1 && (
-              <div className="my-12 md:my-20">
-                <Marquee text={d.featured.marquee} />
-              </div>
-            )}
+
           </div>
         ))}
       </div>

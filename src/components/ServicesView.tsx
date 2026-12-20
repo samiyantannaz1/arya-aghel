@@ -1,10 +1,9 @@
-"use client";
+﻿"use client";
 
 import AccentText from "@/i18n/AccentText";
 import { useLang } from "@/i18n/LanguageContext";
 import { siteImages } from "@/data/site-images";
 import Container from "./Container";
-import Marquee from "./Marquee";
 import Reveal from "./Reveal";
 import ServiceItem from "./ServiceItem";
 import StageCards from "./StageCards";
@@ -52,7 +51,6 @@ export default function ServicesView() {
       </Container>
 
       <section className="mt-32 pb-12 md:mt-48 md:pb-24">
-        <Marquee text={d.stagesMarquee} />
 
         {/* عمداً بیرون از Container: فقط ۸ پیکسل فاصله‌ی کناری، تا کارت‌ها جا داشته باشند */}
         <div className="mt-16 w-full px-2">

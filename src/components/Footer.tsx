@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import Container from "@/components/Container";
@@ -22,7 +22,7 @@ const year = new Intl.DateTimeFormat(
               href="/"
               className="inline-block text-xl font-light tracking-[0.18em] sm:text-2xl"
             >
-              {d.site.name.toUpperCase()}
+              {"ARYA AGHEL"}
               <span className="text-gold">.</span>
             </Link>
             <p className="mt-3 text-[10px] tracking-[0.3em] text-white/50 sm:text-xs">
@@ -69,7 +69,7 @@ const year = new Intl.DateTimeFormat(
 
         <div className="flex flex-col gap-4 border-t border-white/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-white/45">
-            © {year} {d.site.name}. {d.footer.rights}
+            © {year} {"ARYA AGHEL"}. {d.footer.rights}
           </p>
           <p className="text-xs text-white/50">
             {d.footer.websiteBy}{" "}

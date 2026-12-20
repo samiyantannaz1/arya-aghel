@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +10,6 @@ import AboutGallery from "./AboutGallery";
 import BorderDrawButton from "./BorderDrawButton";
 import Container from "./Container";
 import Floating from "./Floating";
-import Marquee from "./Marquee";
 import Placeholder from "./Placeholder";
 import Reveal from "./Reveal";
 
@@ -52,7 +51,7 @@ export default function AboutView({ gallery }: { gallery: Img[] }) {
               {banner ? (
                 <Image
                   src={banner}
-                  alt={d.site.name}
+                  alt={"ARYA AGHEL"}
                   fill
                   priority
                   sizes="100vw"
@@ -93,7 +92,6 @@ export default function AboutView({ gallery }: { gallery: Img[] }) {
         </Container>
       </section>
 
-      <Marquee text={a.marquee} />
 
       {/* گالری عکس‌های عمودی */}
       <section className="py-20 md:py-32">

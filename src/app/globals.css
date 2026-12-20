@@ -1420,6 +1420,11 @@ html[data-intro="playing"] #site-logo-mobile {
   letter-spacing: 0 !important;
   text-transform: none !important;
 }
+/* حفظ فاصله حروف لوگوی انگلیسی در حالت فارسی */
+[dir="rtl"] .metallic-logo {
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase !important;
+}
 
 /* ایتالیک برای فارسی وجود ندارد */
 [dir="rtl"] .ph-title-1,
