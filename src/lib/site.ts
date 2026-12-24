@@ -20,7 +20,7 @@ export const site = {
   phoneLocal: "0915 180 0316", // برای نمایش روی صفحه
   whatsapp: "989151800316", // فقط رقم، بدون + و فاصله
   email: "Aryaaghel.work@gmail.com",
-
+   brandName: "Arya Aghel",
   // وقتی مهندس آدرس درست را داد، اینجا بگذار. اگر خالی باشد نمایش داده نمی‌شود.
   instagram: "", // مثلاً "https://instagram.com/xxxx"
   telegram: "https://t.me/memarlink", // لینکی که فرستاده بود (تلگرام است، نه اینستاگرام)

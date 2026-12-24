@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import AboutView from "@/components/AboutView";
 import { projects, type Img } from "@/data/projects";
@@ -26,12 +27,29 @@ function portraitImages(limit: number): Img[] {
 
     portraits.forEach((img) => seen.add(img.src));
     result.push(...portraits);
+
     if (result.length >= limit) break;
   }
 
   return result.slice(0, limit);
 }
 
+// دو تصویر مکمل گالری About
+const aboutImages: Img[] = [
+  {
+    src: "/images/about/architectural-details.webp",
+    width: 1138,
+    height: 1382,
+  },
+  {
+    src: "/images/about/interior-spaces.webp",
+    width: 941,
+    height: 1672,
+  },
+];
+
 export default function AboutPage() {
-  return <AboutView gallery={portraitImages(12)} />;
+  const gallery = [...portraitImages(6), ...aboutImages];
+
+  return <AboutView gallery={gallery} />;
 }

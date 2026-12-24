@@ -1,4 +1,5 @@
-﻿"use client";
+﻿
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -21,12 +22,11 @@ export default function AboutView({ gallery }: { gallery: Img[] }) {
   const banner = siteImages.aboutBanner;
   const photo = siteImages.owner;
 
-  // اسم کوچک (کلمه‌ی طلایی) و بقیه‌ی اسم
   const [firstName, ...restName] = founder.name.split(" ");
 
   return (
     <main className="min-h-screen overflow-x-clip pb-24 text-white">
-      {/* بالای صفحه: مسیر، عنوان و بنر */}
+      {/* Header and About Banner */}
       <header className="pt-36 md:pt-44">
         <Container size="wide">
           <Reveal>
@@ -47,15 +47,15 @@ export default function AboutView({ gallery }: { gallery: Img[] }) {
           </Reveal>
 
           <Reveal delay={150} className="mt-12">
-            <div className="relative aspect-[16/9] overflow-hidden bg-deep md:aspect-[3/1]">
+            <div className="relative h-[420px] overflow-hidden bg-deep sm:h-[520px] md:h-[600px] lg:h-[680px]">
               {banner ? (
                 <Image
                   src={banner}
-                  alt={"ARYA AGHEL"}
+                  alt="ARYA AGHEL"
                   fill
                   priority
                   sizes="100vw"
-                  className="object-cover"
+                  className="object-cover rtl:-scale-x-100"
                 />
               ) : (
                 <Placeholder label={a.banner} className="h-full" />
@@ -65,7 +65,7 @@ export default function AboutView({ gallery }: { gallery: Img[] }) {
         </Container>
       </header>
 
-      {/* درباره‌ی مجموعه */}
+      {/* About the Studio */}
       <section className="py-24 md:py-36">
         <Container size="narrow">
           <div className="grid gap-12 md:grid-cols-2 md:gap-20">
@@ -92,8 +92,7 @@ export default function AboutView({ gallery }: { gallery: Img[] }) {
         </Container>
       </section>
 
-
-      {/* گالری عکس‌های عمودی */}
+      {/* About Gallery */}
       <section className="py-20 md:py-32">
         <Container size="wide">
           <Reveal>
@@ -108,11 +107,38 @@ export default function AboutView({ gallery }: { gallery: Img[] }) {
         </Container>
       </section>
 
-      {/* معرفی بنیان‌گذار */}
+      {/* Founder */}
       <section className="py-20 md:py-32">
         <Container size="narrow">
-          <div className="grid items-center gap-12 md:grid-cols-[0.8fr_1fr] md:gap-20">
-            <Floating rotate={isRTL ? 6 : -6} scaleFrom={0.9} scaleTo={1} lift={40}>
+          <div className="grid items-center gap-12 md:grid-cols-[1fr_0.8fr] md:gap-20">
+            {/* Founder text */}
+            <Reveal from="left">
+              <p className="mb-6 text-[11px] uppercase tracking-[0.35em] text-gold/70 rtl:text-sm">
+                {a.meetFounder}
+              </p>
+
+              <h2 className="text-[clamp(2rem,4vw,4rem)] font-light leading-[1.05] tracking-[-0.03em] rtl:leading-[1.35]">
+                <AccentText
+                  t={{ accent: firstName, post: restName.join(" ") }}
+                />
+              </h2>
+
+              <p className="mt-3 text-[11px] uppercase tracking-[0.3em] text-white/45 rtl:text-sm">
+                {founder.role}
+              </p>
+
+              <p className="mt-8 max-w-md text-sm font-light leading-8 text-white/60 md:text-[15px] rtl:leading-9">
+                {founder.bio}
+              </p>
+            </Reveal>
+
+            {/* Founder image */}
+            <Floating
+              rotate={isRTL ? 3 : -3}
+              scaleFrom={0.9}
+              scaleTo={1}
+              lift={40}
+            >
               <div className="relative mx-auto aspect-[4/5] w-full max-w-[380px] overflow-hidden bg-deep">
                 {photo ? (
                   <Image
@@ -120,39 +146,25 @@ export default function AboutView({ gallery }: { gallery: Img[] }) {
                     alt={founder.name}
                     fill
                     sizes="(max-width: 768px) 80vw, 380px"
-                    className="object-cover"
+                    className="object-cover rtl:-scale-x-100"
                   />
                 ) : (
                   <Placeholder label={a.portrait} className="h-full" />
                 )}
               </div>
             </Floating>
-
-            <Reveal from="right">
-              <p className="mb-6 text-[11px] uppercase tracking-[0.35em] text-gold/70 rtl:text-sm">
-                {a.meetFounder}
-              </p>
-              <h2 className="text-[clamp(2rem,4vw,4rem)] font-light leading-[1.05] tracking-[-0.03em] rtl:leading-[1.35]">
-                <AccentText t={{ accent: firstName, post: restName.join(" ") }} />
-              </h2>
-              <p className="mt-3 text-[11px] uppercase tracking-[0.3em] text-white/45 rtl:text-sm">
-                {founder.role}
-              </p>
-              <p className="mt-8 max-w-md text-sm font-light leading-8 text-white/60 md:text-[15px] rtl:leading-9">
-                {founder.bio}
-              </p>
-            </Reveal>
           </div>
         </Container>
       </section>
 
-      {/* دعوت به تماس */}
+      {/* Contact CTA */}
       <section className="py-20 text-center md:py-32">
         <Container size="narrow">
           <Reveal>
             <h2 className="mb-12 text-[clamp(1.6rem,3.2vw,3.2rem)] font-light leading-[1.15] tracking-[-0.03em] rtl:leading-[1.5]">
               <AccentText t={a.cta} />
             </h2>
+
             <BorderDrawButton href="/contact#inquiry">
               {a.ctaButton}
             </BorderDrawButton>

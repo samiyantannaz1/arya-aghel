@@ -1,8 +1,9 @@
 ﻿
+
+
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/i18n/LanguageContext";
 
@@ -255,36 +256,6 @@ export default function Hero({
         <div className="hero-glow" aria-hidden="true" />
 
         <div className="hero-content">
-          <div className="hero-line" aria-hidden="true" />
-          <div className="hero-diag" aria-hidden="true" />
-
-          <div className="hero-cta-pos">
-            <Link href="/contact#inquiry" className="hero-cta group">
-              <span className="hero-cta-ring" aria-hidden="true" />
-
-              <span className="hero-cta-label">
-                <span className="hero-shine">
-                  {d.hero.cta1}
-                  <br />
-                  {d.hero.cta2}
-                </span>
-
-                <svg
-                  viewBox="0 0 20 10"
-                  aria-hidden="true"
-                  className="hero-cta-arrow"
-                  fill="none"
-                  stroke="#e5cca8"
-                  strokeWidth="0.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M1 5h17m-4-4 4 4-4 4" />
-                </svg>
-              </span>
-            </Link>
-          </div>
-
           <h1 className="hero-title">
             <span className="hero-title-1">{d.hero.line1}</span>
 
@@ -294,7 +265,8 @@ export default function Hero({
               {line2.post && <> {line2.post}</>}
             </span>
           </h1>
-
+        
+          <p className="hero-slogan">{d.hero.slogan}</p>
           <div className="hero-scroller" aria-hidden="true">
             <span className="hero-scroller-dot" />
           </div>

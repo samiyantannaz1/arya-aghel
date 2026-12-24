@@ -1,28 +1,30 @@
+
 "use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useLang } from "@/i18n/LanguageContext";
-import { en } from "@/i18n/en";
-
-const ENDPOINT = "https://api.web3forms.com/submit";
+import { site } from "@/lib/site";
 
 const initial = {
   name: "",
+  phone: "",
   email: "",
-  projectType: "", // شماره‌ی گزینه (برای اینکه ایمیلی که به آریا می‌رسد همیشه انگلیسی باشد)
+  projectType: "",
   location: "",
+  area: "",
+  budget: "",
   message: "",
 };
 
 type FormState = typeof initial;
+
 type Status =
   | { kind: "idle" }
-  | { kind: "sending" }
-  | { kind: "ok" }
+  | { kind: "ok"; url: string }
   | { kind: "error"; text: string };
 
 const inputClass =
-  "w-full border-b border-white/15 bg-transparent px-0 py-4 text-sm font-light text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold disabled:opacity-60";
+  "w-full border-b border-white/15 bg-transparent px-0 py-4 text-sm font-light text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold";
 
 const labelClass =
   "mb-1 block text-[10px] tracking-[0.2em] text-white/50 rtl:text-xs";
@@ -32,8 +34,8 @@ export default function ContactForm() {
   const f = d.form;
 
   const [form, setForm] = useState<FormState>(initial);
+  const [files, setFiles] = useState<File[]>([]);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const sending = status.kind === "sending";
 
   const bind =
     (key: keyof FormState) =>
@@ -41,99 +43,91 @@ export default function ContactForm() {
       event: ChangeEvent<
         HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
       >
-    ) =>
-      setForm((previous) => ({ ...previous, [key]: event.target.value }));
+    ) => {
+      setForm((previous) => ({
+        ...previous,
+        [key]: event.target.value,
+      }));
+      setStatus({ kind: "idle" });
+    };
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+  function onFilesChange(event: ChangeEvent<HTMLInputElement>) {
+    const selectedFiles = Array.from(event.target.files ?? []);
+    setFiles(selectedFiles);
+    setStatus({ kind: "idle" });
+  }
+
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (sending) return;
 
     const name = form.name.trim();
+    const phone = form.phone.trim();
     const email = form.email.trim();
     const location = form.location.trim();
     const message = form.message.trim();
 
-    if (!name || !email || form.projectType === "" || !location || !message) {
-      setStatus({ kind: "error", text: f.errFill });
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setStatus({ kind: "error", text: f.errEmail });
-      return;
-    }
-
-    // فیلد مخفی ضد اسپم: ربات‌ها تیک می‌زنند، آدم‌ها نه
-    const trap = event.currentTarget.elements.namedItem(
-      "botcheck"
-    ) as HTMLInputElement | null;
-    if (trap?.checked) {
-      setStatus({ kind: "ok" });
-      setForm(initial);
-      return;
-    }
-
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-    if (!accessKey) {
-      setStatus({ kind: "error", text: f.errConfig });
-      return;
-    }
-
-    // ایمیل برای آریا همیشه با نام انگلیسی نوع پروژه ارسال می‌شود
-    const projectTypeEn = en.projectTypes[Number(form.projectType)];
-
-    setStatus({ kind: "sending" });
-
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
-
-    try {
-      const response = await fetch(ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `${en.form.mailSubject}: ${projectTypeEn}`,
-          from_name: "Arya Aghel Website",
-          name,
-          email,
-          project_type: projectTypeEn,
-          project_location: location,
-          message,
-        }),
-        signal: controller.signal,
+    if (
+      !name ||
+      !phone ||
+      form.projectType === "" ||
+      !location ||
+      !message
+    ) {
+      setStatus({
+        kind: "error",
+        text: isRTL
+          ? "لطفاً تمام فیلدهای ضروری را تکمیل کنید."
+          : "Please complete all required fields.",
       });
-
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "send-failed");
-      }
-
-      setStatus({ kind: "ok" });
-      setForm(initial);
-    } catch (error) {
-      let text = f.errGeneric;
-
-      if (error instanceof DOMException && error.name === "AbortError") {
-        text = f.errTimeout;
-      } else if (
-        !isRTL &&
-        error instanceof Error &&
-        error.message !== "Failed to fetch" &&
-        error.message !== "send-failed"
-      ) {
-        // پیام سرویس فقط انگلیسی است، پس فقط در نسخه‌ی انگلیسی نشانش می‌دهیم
-        text = error.message;
-      }
-
-      setStatus({ kind: "error", text });
-    } finally {
-      clearTimeout(timer);
+      return;
     }
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus({
+        kind: "error",
+        text: isRTL
+          ? "لطفاً یک آدرس ایمیل معتبر وارد کنید."
+          : "Please enter a valid email address.",
+      });
+      return;
+    }
+
+    const projectType = d.projectTypes[Number(form.projectType)];
+
+    const lines = [
+      isRTL ? "درخواست جدید از وب‌سایت آریا عاقل" : "New inquiry from Arya Aghel website",
+      "",
+      `${isRTL ? "نام و نام خانوادگی" : "Full name"}: ${name}`,
+      `${isRTL ? "شماره تماس" : "Phone"}: ${phone}`,
+      ...(email ? [`${isRTL ? "ایمیل" : "Email"}: ${email}`] : []),
+      `${isRTL ? "نوع پروژه" : "Project type"}: ${projectType}`,
+      `${isRTL ? "مکان پروژه" : "Project location"}: ${location}`,
+      ...(form.area.trim()
+        ? [`${isRTL ? "متراژ تقریبی" : "Approximate area"}: ${form.area.trim()}`]
+        : []),
+      ...(form.budget.trim()
+        ? [`${isRTL ? "بودجه تقریبی" : "Estimated budget"}: ${form.budget.trim()}`]
+        : []),
+      "",
+      `${isRTL ? "توضیحات پروژه" : "Project details"}:`,
+      message,
+      "",
+      ...(files.length
+        ? [
+            `${isRTL ? "فایل‌های انتخاب‌شده (نیازمند پیوست دستی در واتساپ)" : "Selected files (please attach manually in WhatsApp)"}:`,
+            ...files.map((file) => `- ${file.name}`),
+          ]
+        : []),
+    ];
+
+    const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+      lines.join("\n")
+    )}`;
+
+    setStatus({ kind: "ok", url });
+
+    // واتساپ در تب جدید باز می‌شود؛ فایل‌ها باید دستی در چت پیوست شوند.
+    window.open(url, "_blank");
   }
 
   return (
@@ -155,15 +149,32 @@ export default function ContactForm() {
           placeholder={f.name.placeholder}
           maxLength={100}
           required
-          disabled={sending}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="phone" className={labelClass}>
+          {isRTL ? "شماره تماس" : "PHONE NUMBER"} *
+        </label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          dir="ltr"
+          autoComplete="tel"
+          value={form.phone}
+          onChange={bind("phone")}
+          className={`${inputClass} text-start`}
+          placeholder={isRTL ? "0912 000 0000" : "+98 912 000 0000"}
+          maxLength={30}
+          required
         />
       </div>
 
       <div>
         <label htmlFor="email" className={labelClass}>
-          {f.email.label} *
+          {f.email.label}
         </label>
-        {/* ایمیل همیشه چپ‌به‌راست نوشته می‌شود، حتی در صفحه‌ی فارسی */}
         <input
           id="email"
           name="email"
@@ -175,8 +186,6 @@ export default function ContactForm() {
           className={`${inputClass} text-start`}
           placeholder={f.email.placeholder}
           maxLength={254}
-          required
-          disabled={sending}
         />
       </div>
 
@@ -191,7 +200,6 @@ export default function ContactForm() {
           onChange={bind("projectType")}
           className={`${inputClass} [color-scheme:dark]`}
           required
-          disabled={sending}
         >
           <option value="" disabled>
             {f.projectType.placeholder}
@@ -217,7 +225,36 @@ export default function ContactForm() {
           placeholder={f.location.placeholder}
           maxLength={150}
           required
-          disabled={sending}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="area" className={labelClass}>
+          {isRTL ? "متراژ تقریبی" : "APPROXIMATE AREA"}
+        </label>
+        <input
+          id="area"
+          name="area"
+          value={form.area}
+          onChange={bind("area")}
+          className={inputClass}
+          placeholder={isRTL ? "مثلاً ۲۵۰ متر مربع" : "e.g. 250 sqm"}
+          maxLength={100}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="budget" className={labelClass}>
+          {isRTL ? "بودجه تقریبی" : "ESTIMATED BUDGET"}
+        </label>
+        <input
+          id="budget"
+          name="budget"
+          value={form.budget}
+          onChange={bind("budget")}
+          className={inputClass}
+          placeholder={isRTL ? "بودجه موردنظر شما" : "Your estimated budget"}
+          maxLength={100}
         />
       </div>
 
@@ -234,20 +271,37 @@ export default function ContactForm() {
           placeholder={f.message.placeholder}
           maxLength={5000}
           required
-          disabled={sending}
         />
       </div>
 
-      {/* ضد اسپم */}
-      <div aria-hidden="true" className="hidden">
-        <label htmlFor="botcheck">{f.honeypot}</label>
+      <div className="md:col-span-2">
+        <label htmlFor="attachments" className={labelClass}>
+          {isRTL ? "تصاویر و نقشه‌های پروژه" : "PROJECT IMAGES & DRAWINGS"}
+        </label>
+
         <input
-          id="botcheck"
-          type="checkbox"
-          name="botcheck"
-          tabIndex={-1}
-          autoComplete="off"
+          id="attachments"
+          name="attachments"
+          type="file"
+          multiple
+          accept="image/*,.pdf,.dwg,.dxf"
+          onChange={onFilesChange}
+          className="mt-3 block w-full text-sm text-white/60 file:me-4 file:border file:border-gold/50 file:bg-transparent file:px-4 file:py-3 file:text-xs file:tracking-wider file:text-gold file:transition-colors hover:file:bg-gold/10"
         />
+
+        <p className="mt-3 text-xs leading-6 text-white/40">
+          {isRTL
+            ? "پس از باز شدن واتساپ، فایل‌های انتخاب‌شده را در گفتگو به‌صورت دستی پیوست و ارسال کنید."
+            : "After WhatsApp opens, manually attach and send your selected files in the chat."}
+        </p>
+
+        {files.length > 0 && (
+          <ul className="mt-3 space-y-1 text-xs text-white/60">
+            {files.map((file, index) => (
+              <li key={`${file.name}-${index}`}>• {file.name}</li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className="md:col-span-2" aria-live="polite">
@@ -256,25 +310,37 @@ export default function ContactForm() {
             {status.text}
           </p>
         )}
+
         {status.kind === "ok" && (
-          <p role="status" className="text-sm leading-6 text-gold">
-            {f.ok}
-          </p>
+          <div className="space-y-2 text-sm leading-6 text-gold">
+            <p>
+              {isRTL
+                ? "پیام آماده شده است. لطفاً در واتساپ آن را ارسال کنید و فایل‌ها را دستی پیوست کنید."
+                : "Your message is ready. Send it in WhatsApp and attach your files manually."}
+            </p>
+            <a
+              href={status.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block underline underline-offset-4"
+            >
+              {isRTL ? "باز کردن دوباره واتساپ" : "Open WhatsApp again"}
+            </a>
+          </div>
         )}
       </div>
 
       <div className="md:col-span-2">
         <button
           type="submit"
-          disabled={sending}
-          className="group inline-flex items-center gap-5 border border-gold/60 px-7 py-4 text-xs tracking-[0.18em] text-white transition-colors duration-300 hover:bg-gold hover:text-bg disabled:cursor-not-allowed disabled:opacity-50 rtl:text-sm"
+          className="group inline-flex items-center gap-5 border border-gold/60 px-7 py-4 text-xs tracking-[0.18em] text-white transition-colors duration-300 hover:bg-gold hover:text-bg rtl:text-sm"
         >
-          {sending ? f.sending : f.submit}
+          {isRTL ? "ادامه در واتساپ" : "CONTINUE TO WHATSAPP"}
           <span
             aria-hidden="true"
             className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
           >
-            {sending ? "…" : isRTL ? "↖" : "↗"}
+            {isRTL ? "↖" : "↗"}
           </span>
         </button>
       </div>

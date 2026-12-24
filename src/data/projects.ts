@@ -136,39 +136,9 @@ export const projects = [
     ...projectImages["hafez-villa"],
   },
   {
-    slug: "kafaei-villa",
-    category: "villa",
-    order: 4,
-    featured: false,
-    year: 1401,
-    executionYear: 1401,
-    area: 3200,
-    title: {
-      en: "Kafaei Villa",
-      fa: "ویلا کفایی",
-    },
-    location: {
-      en: "Kafaei Street, Mashhad – between Kafaei 13 and 15",
-      fa: "خیابان کفایی مشهد، بین کفایی ۱۳ و ۱۵",
-    },
-    description: {
-      en: "A classic architectural design.",
-      fa: "طراحی کلاسیک",
-    },
-    status: {
-      en: "In progress",
-      fa: "در حال اجرا",
-    },
-    services: {
-      en: "Design, supervision and construction",
-      fa: "طراحی، نظارت و اجرا",
-    },
-    ...projectImages["kafaei-villa"],
-  },
-  {
     slug: "bozorgmehr",
     category: "residential",
-    order: 5,
+    order: 4,
     featured: false,
     year: 1398,
     executionYear: 1402,
@@ -198,7 +168,7 @@ export const projects = [
   {
     slug: "ghods",
     category: "residential",
-    order: 6,
+    order: 5,
     featured: false,
     year: 1400,
     executionYear: 1404,

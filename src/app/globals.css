@@ -24,27 +24,32 @@ body {
 
 /* ---------- لوگوی متالیک: نور با --x و --y حرکت می‌کند ---------- */
 
+
+
 .metallic-logo {
   --x: 50%;
   --y: 50%;
+
   background-image: radial-gradient(
     circle at var(--x) var(--y),
     #ffffff 0%,
-    #f2f2f2 12%,
-    #a5a5a5 35%,
-    #eeeeee 48%,
-    #737373 65%,
-    #d8d8d8 82%,
+    #f5f3ef 18%,
+    #c9c7c2 38%,
+    #eeeeea 52%,
+    #a6a49f 72%,
+    #e8e6e1 88%,
     #ffffff 100%
   );
+
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.55))
-    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.65));
-}
 
+  filter:
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45))
+    drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
+}
 /* ---------- Project hero ---------- */
 /* ---------- فونت پهن (نیاز به Syncopate تو layout.tsx) ---------- */
 
@@ -491,15 +496,21 @@ body {
   will-change: transform;
 }
 
+
 .hero-media::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 10;
-  background: rgba(0, 0, 0, 0.4);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.28) 28%,
+    rgba(0, 0, 0, 0.20) 58%,
+    rgba(0, 0, 0, 0.42) 100%
+  );
   pointer-events: none;
 }
-
 .hero-layer {
   position: absolute;
   inset: 0;
@@ -1488,4 +1499,89 @@ html[data-intro="playing"] #site-logo-mobile {
 
 [dir="rtl"] .reveal-in {
   transform: translate(0, 0) scale(1);
+}
+
+/* درخشش فلزی لوگوی M (که با ماسک ساخته شده). با --x و --y که اسکرول می‌دهد حرکت می‌کند */
+.metallic-fill {
+  --x: 50%;
+  --y: 50%;
+  background-image: radial-gradient(
+    circle at var(--x) var(--y),
+    #ffffff 0%,
+    #f2f2f2 12%,
+    #a5a5a5 35%,
+    #eeeeee 48%,
+    #737373 65%,
+    #d8d8d8 82%,
+    #ffffff 100%
+  );
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35))
+    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.65));
+}
+/* ---- عنوان صفحه‌ی اول: وسط صفحه (بعد از حذف خط‌ها). در فارسی و انگلیسی ---- */
+
+.hero-title {
+  left: 50%;
+  top: 50%;
+  width: min(92vw, 1200px);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  white-space: normal;
+  font-size: clamp(22px, 3.4vw, 64px);
+  line-height: 1.2;
+}
+
+.hero-title-1,
+.hero-title-2 {
+  position: static;
+  width: auto;
+}
+
+/* هر خط از یک سمت می‌آید و وسط می‌نشیند */
+.hero-title-1 {
+  transform: translateX(-6vw);
+}
+
+.hero-title-2 {
+  margin-top: 0.15em;
+  transform: translateX(6vw);
+}
+
+@media (max-width: 767px) {
+  .hero-title {
+    font-size: clamp(20px, 6.2vw, 34px);
+  }
+}
+/* ---- Brand slogan in hero ---- */
+
+.hero-slogan {
+  position: absolute;
+top: calc(50% + clamp(60px, 7vw, 95px));
+  left: 50%;
+  width: min(88vw, 900px);
+  margin: 0;
+  transform: translate(-50%, 14px);
+  color: rgba(255, 255, 255, 0);
+  font-size: clamp(15px, 1.45vw, 20px);
+  font-weight: 400;
+  line-height: 2;
+  text-align: center;
+  text-wrap: balance;
+  transition:
+    color 1.2s ease 1.5s,
+    transform 1.2s ease 1.5s;
+}
+
+.hero-show .hero-slogan {
+  color: rgba(255, 255, 255, 0.9);
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 767px) {
+  .hero-slogan {
+   top: calc(50% + 60px);
+    width: 88vw;
+    font-size: 15px;
+    line-height: 2;
+  }
 }

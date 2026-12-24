@@ -38,6 +38,8 @@ export const en = {
 
   hero: {
     aria: "Introduction",
+    slogan:
+  "We build not for the day we hand over the keys, but for all the days you will live there.",
     line1: "full cycle studio",
     line2: { pre: "of", accent: "design", post: "and architecture" } as Accent,
     cta1: "Send",

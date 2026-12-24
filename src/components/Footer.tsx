@@ -1,4 +1,5 @@
-﻿"use client";
+﻿
+"use client";
 
 import Link from "next/link";
 import Container from "@/components/Container";
@@ -9,10 +10,11 @@ export default function Footer() {
   const { d, lang, isRTL } = useLang();
 
   // سال شمسی برای فارسی، میلادی برای انگلیسی
-const year = new Intl.DateTimeFormat(
-  lang === "fa" ? "fa-IR-u-ca-persian" : "en-US",
-  { year: "numeric" }
-).format(new Date());
+  const year = new Intl.DateTimeFormat(
+    lang === "fa" ? "fa-IR-u-ca-persian" : "en-US",
+    { year: "numeric" }
+  ).format(new Date());
+
   return (
     <footer className="relative z-10 border-t border-white/10 bg-bg text-white">
       <Container className="pb-6 pt-16 sm:pt-20 lg:pt-24">
@@ -25,8 +27,13 @@ const year = new Intl.DateTimeFormat(
               {"ARYA AGHEL"}
               <span className="text-gold">.</span>
             </Link>
+
             <p className="mt-3 text-[10px] tracking-[0.3em] text-white/50 sm:text-xs">
               {d.site.tagline.toUpperCase()}
+            </p>
+
+            <p className="mt-5 max-w-md text-sm leading-8 text-white/55">
+              {d.hero.slogan}
             </p>
           </div>
 
@@ -34,9 +41,11 @@ const year = new Intl.DateTimeFormat(
             <h2 className="text-3xl font-light leading-tight sm:text-4xl lg:text-5xl">
               {d.footer.cta}
             </h2>
+
             <p className="mt-4 max-w-md text-sm leading-7 text-white/55">
               {d.footer.blurb}
             </p>
+
             <Link
               href="/contact"
               className="mt-7 inline-flex min-h-12 items-center gap-5 rounded-full border border-gold px-6 py-3 text-xs tracking-[0.12em] transition-colors duration-300 hover:bg-gold hover:text-black"
@@ -51,6 +60,7 @@ const year = new Intl.DateTimeFormat(
           <h3 className="mb-5 text-[10px] tracking-[0.25em] text-white/40">
             {d.footer.explore}
           </h3>
+
           <nav
             aria-label={d.ui.footerNav}
             className="flex flex-col items-start gap-3"
@@ -71,10 +81,12 @@ const year = new Intl.DateTimeFormat(
           <p className="text-xs text-white/45">
             © {year} {"ARYA AGHEL"}. {d.footer.rights}
           </p>
+
           <p className="text-xs text-white/50">
             {d.footer.websiteBy}{" "}
             <span className="text-gold">{d.site.credit}</span>
           </p>
+
           <a
             href="#"
             className="w-fit text-xs text-white/50 transition-colors hover:text-gold"

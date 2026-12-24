@@ -1,94 +1,104 @@
 ﻿
+
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import BrandMark from "@/components/BrandMark";
 import { useLang } from "@/i18n/LanguageContext";
-import { nav } from "@/lib/site";
+import { nav, site } from "@/lib/site";
 
-// تنظیمات لوگوی دسکتاپ
-const ROW_CENTER = 101;
-const NAME_X = 69.5;
-const NAME_Y = 0.08;
+// ======== تنظیمات اسم وسط (فقط دسکتاپ) ========
+// ROW_CENTER: ارتفاع مرکز اسم از بالای صفحه (پیکسل). همان ارتفاع ردیف لینک‌ها.
+const ROW_CENTER =  60;
+// ==================================================
 
-// اندازه نوشته برند؛ مستقل از زبان
-const NAME_SIZE = 0.19;
-
-const clean = (path: string) =>
-  path.length > 1 ? path.replace(/\/$/, "") : path;
+// "/projects/" را "/projects" می‌کند (چون trailingSlash روشن است)
+const clean = (path: string) => (path.length > 1 ? path.replace(/\/$/, "") : path);
 
 export default function Navbar() {
   const pathname = clean(usePathname());
   const [open, setOpen] = useState(false);
-  const { d, lang, num, toggleLang } = useLang();
+  const { d, lang, num, setLang } = useLang();
 
   const isActive = (href: string) =>
     href === "/"
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
 
+  // وقتی منوی موبایل بازه، اسکرول صفحه قفل می‌شود
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-
     return () => {
       document.body.style.overflow = "";
     };
   }, [open]);
 
-  const moveLight = (event: React.MouseEvent<HTMLElement>) => {
-    const box = event.currentTarget.getBoundingClientRect();
+  // درخشش فلزی اسم فقط با اسکرول حرکت می‌کند (آرام، رفت‌وبرگشتی)
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    event.currentTarget.style.setProperty(
-      "--x",
-      `${((event.clientX - box.left) / box.width) * 100}%`
-    );
+    const target = document.getElementById("site-logo");
+    if (!target) return;
 
-    event.currentTarget.style.setProperty(
-      "--y",
-      `${((event.clientY - box.top) / box.height) * 100}%`
-    );
-  };
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      // در اسکرول صفر دقیقاً ۵۰٪ است (همان ظاهر اولیه)
+      const x = 50 + 60 * Math.sin(y / 250);
+      const yy = 50 + 20 * Math.sin(y / 400);
+      target.style.setProperty("--x", `${x.toFixed(1)}%`);
+      target.style.setProperty("--y", `${yy.toFixed(1)}%`);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   const linkClass = (href: string) =>
     `font-wide whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.04em] transition-colors duration-300 lg:text-[13px] xl:text-[14px] ${
       isActive(href) ? "text-gold" : "text-white hover:text-gold"
     }`;
 
-  // انتخاب مستقیم زبان
-  const langButton = (
+  // کلید زبان: EN و FA کنار هم، زبان فعال طلایی.
+  // dir="ltr" ترتیب را در حالت فارسی هم ثابت نگه می‌دارد (EN اول، FA بعد).
+  const langSwitch = (
     <div
+      role="group"
+      aria-label="Language"
       dir="ltr"
-      className="relative z-[80] flex items-center border border-white/25 text-[11px] font-bold"
+      className="flex items-center gap-2 text-[12px] font-bold"
     >
-      <button
-        type="button"
-        onClick={() => lang !== "fa" && toggleLang()}
-        aria-pressed={lang === "fa"}
-        className={`px-3 py-1 transition-colors duration-300 ${
-          lang === "fa"
-            ? "text-gold"
-            : "text-white/60 hover:text-white"
-        }`}
-      >
-        FA
-      </button>
-
-      <span className="h-4 w-px bg-white/25" />
-
-      <button
-        type="button"
-        onClick={() => lang !== "en" && toggleLang()}
-        aria-pressed={lang === "en"}
-        className={`px-3 py-1 transition-colors duration-300 ${
-          lang === "en"
-            ? "text-gold"
-            : "text-white/60 hover:text-white"
-        }`}
-      >
-        EN
-      </button>
+      {(["en", "fa"] as const).map((code, index) => (
+        <span key={code} className="flex items-center gap-2">
+          {index > 0 && (
+            <span aria-hidden="true" className="text-white/25">
+              /
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => setLang(code)}
+            lang={code}
+            aria-pressed={lang === code}
+            className={`transition-colors duration-300 ${
+              lang === code ? "text-gold" : "text-white/60 hover:text-white"
+            }`}
+          >
+            {code === "en" ? "EN" : "FA"}
+          </button>
+        </span>
+      ))}
     </div>
   );
 
@@ -96,8 +106,10 @@ export default function Navbar() {
   const right = nav.slice(3);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      {/* دسکتاپ */}
+   <header className="fixed inset-x-0 top-0 z-50 before:pointer-events-none before:absolute
+    before:inset-x-0 before:top-0 before:h-40 before:bg-gradient-to-b
+    before:from-black/65 before:via-black/25 before:to-transparent before:content-['']">
+      {/* دسکتاپ: لینک‌ها دو طرف، اسم وسط ردیف */}
       <nav
         aria-label={d.ui.mainNav}
         className="relative hidden w-full items-center justify-between px-6 pb-6 pt-[86px] md:flex lg:px-[10%]"
@@ -115,32 +127,18 @@ export default function Navbar() {
           ))}
         </div>
 
+        {/* اسم لوگو همیشه انگلیسی است. اندازه‌اش با عرض صفحه بزرگ می‌شود */}
         <Link
           href="/"
-          aria-label="ARYA AGHEL"
-          className="absolute left-1/2 z-10 block -translate-x-1/2 [--h:58px]"
-          style={{
-            top: `calc(${ROW_CENTER}px - var(--h) / 2)`,
-          }}
+          aria-label={site.brandName}
+          className="absolute left-1/2 z-10 block -translate-x-1/2 -translate-y-1/2"
+          style={{ top: ROW_CENTER }}
         >
-          <BrandMark
-            id="site-mark"
-            className="text-white/90 transition-colors duration-300 hover:text-gold"
-          />
-
           <span
             id="site-logo"
-            onMouseMove={moveLight}
-            className="metallic-logo absolute block whitespace-nowrap font-bold uppercase"
-            style={{
-              left: `${NAME_X}%`,
-              top: `calc(var(--h) * ${NAME_Y})`,
-              transform: "translateX(-50%)",
-              fontSize: `calc(var(--h) * ${NAME_SIZE})`,
-              letterSpacing: "0.28em",
-            }}
+           className="metallic-logo block whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.22em] lg:text-[15px] xl:text-[20px] 2xl:text-[26px]"
           >
-            ARYA AGHEL
+            {site.brandName}
           </span>
         </Link>
 
@@ -155,48 +153,24 @@ export default function Navbar() {
               {d.nav[item.key]}
             </Link>
           ))}
-
-          {langButton}
+          {langSwitch}
         </div>
       </nav>
 
-      {/* موبایل: چیدمان ثابت در هر دو زبان */}
-      <div
-        dir="ltr"
-        className="flex items-center justify-between px-7 py-4 md:hidden"
-      >
+      {/* موبایل: نوار بالا. اسم چپ، کلید زبان و منو راست */}
+      <div className="flex items-center justify-between px-7 py-5 md:hidden">
         <Link
+          id="site-logo-mobile"
           href="/"
-          aria-label="ARYA AGHEL"
           onClick={() => setOpen(false)}
-          className="relative z-[80] block [--h:44px]"
+          className="relative z-[80] text-base font-semibold tracking-[0.18em] text-white"
         >
-          <BrandMark
-            id="site-mark-mobile"
-            className="text-white/90 transition-colors duration-300"
-          />
-
-          <span
-            id="site-logo-mobile"
-            className="metallic-logo absolute block whitespace-nowrap font-bold uppercase"
-            style={{
-              left: `${NAME_X}%`,
-              top: `calc(var(--h) * ${NAME_Y})`,
-              transform: "translateX(-50%)",
-              fontSize: `calc(var(--h) * ${NAME_SIZE})`,
-              letterSpacing: "0.28em",
-            }}
-          >
-            ARYA AGHEL
-          </span>
+          {site.brandName.toUpperCase()}
+          <span className="text-gold">.</span>
         </Link>
 
-        <div
-          dir="ltr"
-          className="relative z-[80] flex items-center gap-3"
-        >
-          {langButton}
-
+        <div className="relative z-[80] flex items-center gap-3">
+          {langSwitch}
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
@@ -211,7 +185,6 @@ export default function Navbar() {
                   open ? "rotate-45" : "-translate-y-[4px]"
                 }`}
               />
-
               <span
                 className={`absolute left-0 top-1/2 h-px w-6 bg-current transition-transform duration-300 ${
                   open ? "-rotate-45" : "translate-y-[4px]"
@@ -222,7 +195,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* منوی تمام‌صفحه موبایل */}
+      {/* موبایل: منوی تمام‌صفحه */}
       <div
         id="mobile-navigation"
         aria-hidden={!open}
@@ -230,10 +203,7 @@ export default function Navbar() {
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        <nav
-          aria-label={d.ui.mobileNav}
-          className="flex flex-col"
-        >
+        <nav aria-label={d.ui.mobileNav} className="flex flex-col">
           {nav.map((item, index) => (
             <Link
               key={item.href}
@@ -250,7 +220,6 @@ export default function Navbar() {
               <span className="w-5 text-[10px] tracking-wider text-white/30">
                 {num(`0${index + 1}`)}
               </span>
-
               <span className="text-3xl font-light tracking-wide">
                 {d.nav[item.key]}
               </span>
@@ -260,12 +229,9 @@ export default function Navbar() {
 
         <div className="mt-auto border-t border-white/10 pt-5">
           <p className="text-[10px] tracking-[0.22em] text-white/40">
-            ARYA AGHEL
+            {site.brandName.toUpperCase()}
           </p>
-
-          <p className="mt-2 text-xs text-white/55">
-            {d.site.tagline}
-          </p>
+          <p className="mt-2 text-xs text-white/55">{d.site.tagline}</p>
         </div>
       </div>
     </header>

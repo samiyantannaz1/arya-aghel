@@ -52,7 +52,7 @@ export default function StudioVision({ image }: { image: string | null }) {
                       alt={"ARYA AGHEL"}
                       fill
                       sizes="(max-width: 768px) 80vw, 420px"
-                      className="object-cover"
+                    className="object-cover rtl:-scale-x-100"
                     />
                   ) : (
                     <Placeholder
