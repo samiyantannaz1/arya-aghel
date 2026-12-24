@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import AboutView from "@/components/AboutView";
 import { projects, type Img } from "@/data/projects";
-
+import { asset } from "@/lib/asset";
 export const metadata: Metadata = {
   title: "About",
   description:
@@ -35,14 +35,15 @@ function portraitImages(limit: number): Img[] {
 }
 
 // دو تصویر مکمل گالری About
+// دو تصویر مکمل گالری About
 const aboutImages: Img[] = [
   {
-    src: "/images/about/architectural-details.webp",
+    src: asset("/images/about/architectural-details.webp"),
     width: 1138,
     height: 1382,
   },
   {
-    src: "/images/about/interior-spaces.webp",
+    src: asset("/images/about/interior-spaces.webp"),
     width: 941,
     height: 1672,
   },
