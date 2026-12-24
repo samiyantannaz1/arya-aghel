@@ -15,7 +15,7 @@ export default function AccentText({
   return (
     <>
       {t.pre && <>{t.pre} </>}
-      <span className={isRTL ? "font-bold text-gold" : accentClass}>
+      <span className={isRTL ? "font-bold text-white" : accentClass}>
         {t.accent}
       </span>
       {t.post && <> {t.post}</>}

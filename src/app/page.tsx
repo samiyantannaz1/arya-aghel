@@ -2,8 +2,6 @@
 
 import FeaturedProjects from "@/components/FeaturedProjects";
 import Hero from "@/components/Hero";
-import Philosophy from "@/components/Philosophy";
-import StageCards from "@/components/StageCards";
 import StudioVision from "@/components/StudioVision";
 import { projects, type Img, type Project } from "@/data/projects";
 import { siteImages } from "@/data/site-images";
@@ -22,8 +20,8 @@ function pickImages(project: Project, count: 1 | 2): (Img | null)[] {
   if (project.home.length >= count) return project.home.slice(0, count);
 const pool: Img[] = [
   project.disc,
-  project.cover,
   ...project.gallery.flatMap((block) => block.columns.flat()),
+  project.cover,
 ].filter((img): img is Img => Boolean(img));
 
   const portrait = pool.find(isPortrait) ?? null;
@@ -58,11 +56,9 @@ export default function Home() {
 
         <div className="relative">
           <FeaturedProjects projects={featured} />
-          <Philosophy />
+       
 
-          <section className="px-2 py-20 sm:px-4 md:py-32">
-            <StageCards />
-          </section>
+        
 
           <StudioVision image={siteImages.owner} />
         </div>

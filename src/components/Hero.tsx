@@ -1,6 +1,4 @@
 ﻿
-
-
 "use client";
 
 import Image from "next/image";
@@ -72,7 +70,6 @@ export default function Hero({
       : null;
 
   const open = stage >= 2;
-  const line2 = d.hero.line2;
 
   // تشخیص اندازه صفحه
   useEffect(() => {
@@ -255,22 +252,16 @@ export default function Hero({
         <div className="hero-shade" aria-hidden="true" />
         <div className="hero-glow" aria-hidden="true" />
 
-        <div className="hero-content">
-          <h1 className="hero-title">
-            <span className="hero-title-1">{d.hero.line1}</span>
+      <div className="hero-content">
+<h1 className="hero-slogan">
+  <span>{d.hero.sloganLine1}</span>
+  <span>{d.hero.sloganLine2}</span>
+</h1>
 
-            <span className="hero-title-2">
-              {line2.pre && <>{line2.pre} </>}
-              <em>{line2.accent}</em>
-              {line2.post && <> {line2.post}</>}
-            </span>
-          </h1>
-        
-          <p className="hero-slogan">{d.hero.slogan}</p>
-          <div className="hero-scroller" aria-hidden="true">
-            <span className="hero-scroller-dot" />
-          </div>
-        </div>
+  <div className="hero-scroller" aria-hidden="true">
+    <span className="hero-scroller-dot" />
+  </div>
+</div>
       </section>
     </>
   );

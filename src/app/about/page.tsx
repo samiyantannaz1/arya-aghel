@@ -6,7 +6,7 @@ import { asset } from "@/lib/asset";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Full cycle studio of design and architecture. Meet Arya Aghel and the studio.",
+    "Meet Arya Aghel Architecture Studio, specializing in architecture and interior design.",
 };
 
 // عکس‌های عمودی پروژه‌ها (حداکثر ۲ عکس از هر پروژه)

@@ -580,15 +580,15 @@ body {
   left: 50%;
   bottom: -30%;
   z-index: 6;
-  width: 55vw;
-  height: 55vw;
-  max-width: 700px;
-  max-height: 700px;
+  width: 42vw;
+  height: 42vw;
+  max-width: 560px;
+  max-height: 560px;
   border-radius: 9999px;
   background: #c9a46a;
-  filter: blur(120px);
+  filter: blur(135px);
   pointer-events: none;
-  opacity: calc(clamp(0, (var(--s) - 0.9) / 1.8, 1) * 0.85);
+  opacity: calc(clamp(0, (var(--s) - 0.9) / 1.8, 1) * 0.28);
   transform: translateX(-50%)
     scale(calc(0.75 + clamp(0, (var(--s) - 0.9) / 1.8, 1) * 0.6));
   will-change: transform, opacity;
@@ -857,7 +857,7 @@ min-height: 100svh;
   z-index: 5;
   background: #000;
   pointer-events: none;
-  opacity: calc(clamp(0, (var(--s) - 0.15) / 0.85, 1) * 0.96);
+  opacity: calc(0.18 + clamp(0, (var(--s) - 0.15) / 0.85, 1) * 0.78);
 }
 
 
@@ -866,15 +866,15 @@ min-height: 100svh;
   left: 50%;
   bottom: -30%;
   z-index: 6;
-  width: 55vw;
-  height: 55vw;
-  max-width: 700px;
-  max-height: 700px;
+  width: 42vw;
+  height: 42vw;
+  max-width: 560px;
+  max-height: 560px;
   border-radius: 9999px;
   background: #c9a46a;
-  filter: blur(120px);
+  filter: blur(135px);
   pointer-events: none;
-  opacity: calc(clamp(0, (var(--s) - 0.9) / 1.8, 1) * 0.85);
+  opacity: calc(clamp(0, (var(--s) - 0.9) / 1.8, 1) * 0.28);
   transform: translateX(-50%)
     scale(calc(0.75 + clamp(0, (var(--s) - 0.9) / 1.8, 1) * 0.6));
   will-change: transform, opacity;
@@ -1554,22 +1554,42 @@ html[data-intro="playing"] #site-logo-mobile {
 }
 /* ---- Brand slogan in hero ---- */
 
+/* ---- Brand slogan in hero ---- */
 .hero-slogan {
   position: absolute;
-top: calc(50% + clamp(60px, 7vw, 95px));
   left: 50%;
-  width: min(88vw, 900px);
+  top: 42%;
+  width: min(92vw, 1200px);
   margin: 0;
-  transform: translate(-50%, 14px);
+  padding: 0;
+  transform: translate(-50%, calc(-50% + 14px));
   color: rgba(255, 255, 255, 0);
-  font-size: clamp(15px, 1.45vw, 20px);
+  font-family: var(--font-wide), var(--font-sans), sans-serif;
+  font-size: clamp(20px, 2.8vw, 52px);
   font-weight: 400;
-  line-height: 2;
+ line-height: 1.9;
   text-align: center;
   text-wrap: balance;
   transition:
     color 1.2s ease 1.5s,
     transform 1.2s ease 1.5s;
+}
+
+.hero-slogan span {
+  display: block;
+}
+
+.hero-show .hero-slogan {
+  color: rgba(255, 255, 255, 0.95);
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 767px) {
+  .hero-slogan {
+    width: 90vw;
+   font-size: clamp(18px, 5.2vw, 30px);
+    line-height: 1.5;
+  }
 }
 
 .hero-show .hero-slogan {

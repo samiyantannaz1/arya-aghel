@@ -4,7 +4,7 @@ import ContactView from "@/components/ContactView";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Tell us about your project. Call, write or send an inquiry to Arya Aghel Studio.",
+    "Tell us about your project. Call, write or send an inquiry to Arya Aghel Architecture Studio.",
 };
 
 export default function ContactPage() {

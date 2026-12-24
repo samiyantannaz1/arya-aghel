@@ -39,9 +39,9 @@ export const en = {
   hero: {
     aria: "Introduction",
     slogan:
-  "We build not for the day we hand over the keys, but for all the days you will live there.",
-    line1: "full cycle studio",
-    line2: { pre: "of", accent: "design", post: "and architecture" } as Accent,
+      "We build not for the day we hand over the keys, but for all the days you will live there.",
+    sloganLine1: "We don't build for handover day",
+    sloganLine2: "but for all the days you'll live there",
     cta1: "Send",
     cta2: "request",
   },
@@ -65,10 +65,10 @@ export const en = {
     h2: "in combination with",
     h3: "a distinct vision",
     p: [
-      "Our approach goes beyond creating beautiful spaces. We design environments that reflect the character, lifestyle, and aspirations of the people who inhabit them.",
+      "Arya Aghel is a designer and developer of luxury architectural projects, focused on creating distinctive spaces where design quality, precision in execution, and the experience of living come together.",
       "We believe architecture is not only about form and function. It is about creating a meaningful relationship between people and the spaces around them.",
       "Every project begins with understanding: the context, the individual, and the way a space is meant to be experienced.",
-      "At Arya Aghel Studio, design is a process of discovering balance between material, light, proportion, and human experience.",
+      "At Arya Aghel Architecture Studio, design is a process of discovering balance between material, light, proportion, and human experience.",
     ],
   },
 
@@ -100,7 +100,7 @@ export const en = {
     },
 
     "authors-supervision": {
-      title: "AUTHOR’S SUPERVISION",
+      title: "SUPERVISION DURING CONSTRUCTION",
       description:
         "We will take care of all the pains of repair and make sure that beautiful pictures of interiors become your new reality. Our specialists will control all stages of implementation, contractors and timings. You will only have to enjoy the result.",
     },
@@ -140,10 +140,10 @@ export const en = {
   about: {
     breadcrumb: "About us",
     title: { accent: "about", post: "us" } as Accent,
-    companyTitle: { pre: "About our", accent: "company" } as Accent,
-    subtitle: "Full cycle studio of design and architecture",
+    companyTitle: { pre: "About my", accent: "architecture studio" } as Accent,
+    subtitle: "Architecture & Interior Design",
     paragraphs: [
-      "Arya Aghel Studio brings together more than ten years of experience in architecture and interior design. Every project begins with listening: to the client, to the site and to the way a space will be lived in.",
+      "Arya Aghel is a designer and developer of luxury architectural projects, focused on creating distinctive spaces where design quality, precision in execution, and the experience of living come together.",
       "From concept development and detailed drawings to high-quality 3D visualizations and author’s supervision on site, we guide each project from the first sketch to the final detail.",
     ],
     marquee: "ABOUT US",
