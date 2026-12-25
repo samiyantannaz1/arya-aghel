@@ -1,0 +1,36 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3qfy96eoyh-ek.js"
+3:"/_next/static/chunks/0tyu62p680lc4.js"
+4:"LanguageProvider"
+5:I[81917,["$2","$3"],"$4"]
+6:I[18646,["$2","$3"],"default"]
+7:I[45678,["$2","$3"],"default"]
+8:I[39756,["$2","$3"],"default"]
+9:I[37457,["$2","$3"],"default"]
+a:"/_next/static/chunks/0-nrhsy-qm6rt.js"
+b:I[29306,["$2","$3","$a"],"default"]
+c:I[13642,["$2","$3"],"default"]
+d:I[51174,["$2","$3"],"default"]
+11:"/_next/static/chunks/3rm5-9ldiojes.js"
+12:I[32177,["$2","$3","$11"],"default"]
+13:I[46439,["$2","$3","$11"],"default"]
+14:I[54769,["$2","$3","$11"],"default"]
+15:I[97367,["$2","$3"],"OutletBoundary"]
+16:"$Sreact.suspense"
+19:"ViewportBoundary"
+1a:I[97367,["$2","$3"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$2","$3"],"$1b"]
+1d:I[27201,["$2","$3"],"IconMark"]
+:HL["/_next/static/chunks/0ctc1jpwc_j0a.css","style"]
+f:X
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"children":[["$","$L12",null,{"images":["/images/projects/saadi-villa/hero.webp"],"mobileImages":["/images/projects/saadi-villa/gallery-03.webp"]}],["$","div",null,{"className":"relative z-10","children":[["$","div",null,{"aria-hidden":"true","className":"h-[40vh] bg-gradient-to-b from-transparent to-bg"}],["$","div",null,{"className":"relative","children":[["$","$L13",null,{"projects":[{"slug":"saadi-villa","title":{"en":"Saadi Villa","fa":"ویلا سعدی"},"location":{"en":"Shahnameh 6 – Saadi 9","fa":"شاهنامه ۶ - سعدی ۹"},"year":1400,"layout":2,"images":[{"src":"/images/projects/saadi-villa/disc.webp","width":941,"height":1672},{"name":"gallery-01","src":"/images/projects/saadi-villa/gallery-01.webp","width":1600,"height":900}]}]}],["$","$L14",null,{"image":"/images/site/arya-home-portrait.webp"}]]}]]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/3rm5-9ldiojes.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$f"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0ctc1jpwc_j0a.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3qfy96eoyh-ek.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/0tyu62p680lc4.js","async":true}]],["$","html",null,{"lang":"en","dir":"ltr","suppressHydrationWarning":true,"className":"LINzvG_variable FMCdgq_variable UQPStW_variable antialiased","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"document.documentElement.lang=\"en\";document.documentElement.dir=\"ltr\";"}}]}],["$","body",null,{"children":["$","$L5",null,{"children":[["$","$L6",null,{}],["$","$L7",null,{}],["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","$Lb",null,{}],[]]}],["$","$Lc",null,{}],["$","$Ld",null,{}]]}]}]]}]]}],"p":"$@e","v":null,"s":"$f"},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Arya Aghel | Architecture & Design"}],["$","meta","1",{"name":"description","content":"Architecture and interior design by Arya Aghel."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","3",{"rel":"icon","href":"/icon.svg?icon.0ypa0-n9lvlvh.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1d","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$f"}},"a":"$@1f","u":"$@20","b":"ZQ-qDItR28T4-R5G53vb1"}
+17:null
+f:300
+20:true
+f:C
+1f:0
+e:"$undefined"
+1e:"$undefined"
+18:"$undefined"

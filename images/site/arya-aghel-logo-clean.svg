@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 430" role="img" aria-labelledby="title desc">
+  <title id="title">Arya Aghel Architect</title>
+  <desc id="desc">Clean architectural monogram and typographic wordmark.</desc>
+
+  <!-- Architectural monogram -->
+  <g class="logo-mark" fill="none" stroke="#211f1d" stroke-width="5.2"
+     stroke-linecap="square" stroke-linejoin="miter">
+    <path pathLength="1" d="M92 235 V58 L198 14 V238"
+          style="animation-delay:0s"/>
+    <path pathLength="1" d="M257 235 V98 L326 66 V235"
+          style="animation-delay:.45s"/>
+    <path pathLength="1"
+          d="M16 158 C54 139 91 124 124 123
+             C151 122 174 130 185 145
+             C197 161 185 173 168 185
+             C151 197 153 209 170 213
+             C198 220 235 194 269 171
+             C311 143 350 130 394 135"
+          style="animation-delay:.9s"/>
+  </g>
+
+  <!-- Clean, live text instead of raster-traced letter contours -->
+  <g class="logo-wordmark" fill="#211f1d"
+     font-family="Montserrat, Avenir Next, Helvetica Neue, Arial, sans-serif"
+     text-anchor="middle">
+    <text x="270" y="306" font-size="39" font-weight="400"
+          letter-spacing="13" textLength="475" lengthAdjust="spacingAndGlyphs">ARYA AGHEL</text>
+    <text x="270" y="352" font-size="22" font-weight="400"
+          letter-spacing="10" textLength="270" lengthAdjust="spacingAndGlyphs">ARCHITECT</text>
+  </g>
+
+  <style>
+    .logo-mark path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: logo-draw 1.5s cubic-bezier(.65,0,.25,1) forwards;
+    }
+    .logo-wordmark {
+      opacity: 0;
+      animation: logo-wordmark-in .75s ease 2.35s forwards;
+    }
+    @keyframes logo-draw { to { stroke-dashoffset: 0; } }
+    @keyframes logo-wordmark-in { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .logo-mark path { stroke-dashoffset: 0; animation: none; }
+      .logo-wordmark { opacity: 1; animation: none; }
+    }
+  </style>
+</svg>

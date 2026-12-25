@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Arya Aghel architectural monogram">
+  <rect width="512" height="512" fill="#fbf8f3"/>
+  <g fill="none" stroke="#171614" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left architectural form -->
+    <path d="M132 362 L132 160 L252 105 L252 375"/>
+    <!-- Right architectural form -->
+    <path d="M306 346 L306 204 L382 169 L382 345"/>
+    <!-- Flowing signature line -->
+    <path d="M55 260
+             C92 247 116 226 155 224
+             C190 220 222 225 246 239
+             C266 250 271 266 258 278
+             C246 289 224 298 222 311
+             C220 326 245 330 272 322
+             C307 312 342 289 375 270
+             C407 251 435 241 461 241"/>
+  </g>
+</svg>

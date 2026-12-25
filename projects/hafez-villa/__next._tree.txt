@@ -1,0 +1,10 @@
+:HL["/_next/static/chunks/0ctc1jpwc_j0a.css","style"]
+:HL["/_next/static/media/2fcf4aae42c01d8d-s.p.2e-qbh5gtsdl1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/3146272aa7a4924e-s.p.21se6xk6bxqs6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/413d8ff922cbc3a2-s.p.2avnhkksosb5d.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/b418bc6fd8930c58-s.p.3ub5ax-wtb0-8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"hafez-villa","s":[]},"h":65632,"c":"$Q3"}]]
+1:[["children",{"s":"projects","h":131168,"c":"$Q2"}]]
+0:{"b":"ZQ-qDItR28T4-R5G53vb1","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
