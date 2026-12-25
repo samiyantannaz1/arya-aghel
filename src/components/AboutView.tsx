@@ -20,7 +20,7 @@ export default function AboutView({ gallery }: { gallery: Img[] }) {
   const founder = d.team.owner;
 
   const banner = siteImages.aboutBanner;
-  const photo = siteImages.owner;
+  const photo = siteImages.aboutOwner;
 
   const [firstName, ...restName] = founder.name.split(" ");
 
@@ -174,3 +174,4 @@ export default function AboutView({ gallery }: { gallery: Img[] }) {
     </main>
   );
 }
+

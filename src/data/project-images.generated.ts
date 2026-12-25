@@ -40,7 +40,10 @@ export const projectImages: Record<string, ProjectImages> = {
       { id: "b3", columns: [[{ name: "gallery-03", ...i("/images/projects/fereshteh-villa/gallery-03.webp", 1144, 1375) }], [{ name: "gallery-05", ...i("/images/projects/fereshteh-villa/gallery-05.webp", 1139, 1381) }], [{ name: "gallery-07", ...i("/images/projects/fereshteh-villa/gallery-07.webp", 1141, 1379) }]] },
       { id: "b4", columns: [[{ name: "gallery-04", ...i("/images/projects/fereshteh-villa/gallery-04.webp", 1491, 1055) }]] },
       { id: "b5", columns: [[{ name: "gallery-06", ...i("/images/projects/fereshteh-villa/gallery-06.webp", 1491, 1055) }]] },
-      { id: "b6", columns: [[{ name: "gallery-08", ...i("/images/projects/fereshteh-villa/gallery-08.webp", 1491, 1055) }]] },
+      { id: "b6", columns: [
+        [{ name: "gallery-09", ...i("/images/projects/fereshteh-villa/gallery-09.webp", 725, 899) }],
+        [{ name: "gallery-10", ...i("/images/projects/fereshteh-villa/gallery-10.webp", 432, 533) }],
+      ] },
     ],
   },
   "ghods": {
