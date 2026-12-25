@@ -164,7 +164,7 @@ export const en = {
   team: {
     owner: {
       name: "Arya Aghel",
-      role: "Founder & Architect",
+      role: "Founder & Architect | Luxury Building Design & Execution",
       bio: "Arya Aghel is an architect holding a Master's degree in Architecture from the International Campus of the University of Tehran. With professional experience dating back to 2010, his work spans architectural design, interior design, facade design, villa design, renovation, construction project management, and execution. His professional practice covers residential, villa, commercial, and office projects.",
     },
   },
@@ -186,9 +186,9 @@ export const en = {
   categories: {
     all: "All",
     villa: "Villas",
-    apartment: "Apartments",
-    commercial: "Commercial",
     residential: "Residential",
+    commercial: "Commercial",
+    office: "Offices",
   },
 
   project: {

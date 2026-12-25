@@ -7,6 +7,7 @@ interface RevealProps {
   delay?: number; // میلی‌ثانیه
   from?: "up" | "left" | "right"; // در فارسی جهت left/right با CSS برعکس می‌شود
   className?: string;
+  variant?: "project";
 }
 
 export default function Reveal({
@@ -14,6 +15,7 @@ export default function Reveal({
   delay = 0,
   from = "up",
   className = "",
+  variant,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
@@ -41,7 +43,7 @@ export default function Reveal({
       ref={ref}
       className={`reveal ${
         from === "up" ? "" : `reveal-${from}`
-      } ${shown ? "reveal-in" : ""} ${className}`}
+      } ${shown ? "reveal-in" : ""} ${variant === "project" ? "reveal-project" : ""} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}

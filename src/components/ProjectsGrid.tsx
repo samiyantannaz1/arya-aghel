@@ -25,10 +25,13 @@ export default function ProjectsGrid({
   const { d, pick, isRTL } = useLang();
   const [active, setActive] = useState<Filter>("all");
 
-  // فقط دسته‌هایی که پروژه دارند
+  // نمایش ثابت چهار دسته‌بندی پروژه‌ها
   const categories: Filter[] = [
     "all",
-    ...Array.from(new Set(projects.map((p) => p.category))),
+    "villa",
+    "residential",
+    "commercial",
+    "office",
   ];
 
   const visible =
@@ -58,7 +61,7 @@ export default function ProjectsGrid({
         {visible.map((project, index) => {
           const title = pick(project.title);
           return (
-            <Reveal key={project.slug} delay={(index % 3) * 110}>
+            <Reveal key={project.slug} delay={(index % 3) * 110} variant="project">
               <Link href={`/projects/${project.slug}`} className="group block">
                 <div className="relative aspect-[4/3] overflow-hidden bg-deep">
                   {project.cover ? (

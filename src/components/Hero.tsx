@@ -1,7 +1,8 @@
-﻿
+
 "use client";
 
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/i18n/LanguageContext";
 
@@ -51,7 +52,7 @@ export default function Hero({
   const { d } = useLang();
 
   const heroRef = useRef<HTMLElement>(null);
-  const logoRef = useRef<HTMLSpanElement>(null);
+  const logoRef = useRef<HTMLImageElement>(null);
 
   const [stage, setStage] = useState<Stage>(introPlayed ? 3 : 0);
   const [current, setCurrent] = useState(0);
@@ -142,7 +143,7 @@ export default function Hero({
 
       setTimeout(() => setStage(2), 1500),
 
-      setTimeout(finish, 2600),
+      setTimeout(finish, 3600),
     ];
 
     return () => {
@@ -223,12 +224,12 @@ export default function Hero({
           className={`hero-intro ${open ? "hero-intro-open" : ""}`}
           aria-hidden="true"
         >
-          <span
+          <img
             ref={logoRef}
-            className="hero-intro-logo metallic-logo block font-bold uppercase"
-          >
-            {"ARYA AGHEL"}
-          </span>
+            src={asset("/images/site/arya-aghel-logo.svg")}
+            alt=""
+            className="hero-intro-logo"
+          />
         </div>
       )}
 

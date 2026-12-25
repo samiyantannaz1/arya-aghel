@@ -7,10 +7,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLang } from "@/i18n/LanguageContext";
 import { nav, site } from "@/lib/site";
+import { asset } from "@/lib/asset";
 
 // ======== تنظیمات اسم وسط (فقط دسکتاپ) ========
 // ROW_CENTER: ارتفاع مرکز اسم از بالای صفحه (پیکسل). همان ارتفاع ردیف لینک‌ها.
-const ROW_CENTER =  60;
+const ROW_CENTER =  72;
 // ==================================================
 
 // "/projects/" را "/projects" می‌کند (چون trailingSlash روشن است)
@@ -134,12 +135,12 @@ export default function Navbar() {
           className="absolute left-1/2 z-10 block -translate-x-1/2 -translate-y-1/2"
           style={{ top: ROW_CENTER }}
         >
-          <span
+          <img
             id="site-logo"
-           className="metallic-logo block whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.22em] lg:text-[15px] xl:text-[20px] 2xl:text-[26px]"
-          >
-            {site.brandName}
-          </span>
+            src={asset("/images/site/arya-aghel-logo.svg")}
+            alt={site.brandName}
+            className="block h-auto w-[120px] lg:w-[130px] xl:w-[175px]"
+          />
         </Link>
 
         <div className="flex flex-1 items-center justify-end gap-6 lg:gap-12 xl:gap-20">
@@ -160,13 +161,17 @@ export default function Navbar() {
       {/* موبایل: نوار بالا. اسم چپ، کلید زبان و منو راست */}
       <div className="flex items-center justify-between px-7 py-5 md:hidden">
         <Link
-          id="site-logo-mobile"
           href="/"
           onClick={() => setOpen(false)}
-          className="relative z-[80] text-base font-semibold tracking-[0.18em] text-white"
+          aria-label={site.brandName}
+          className="relative z-[80] block"
         >
-          {site.brandName.toUpperCase()}
-          <span className="text-gold">.</span>
+          <img
+            id="site-logo-mobile"
+            src={asset("/images/site/arya-aghel-logo.svg")}
+            alt={site.brandName}
+            className="block h-auto w-[100px]"
+          />
         </Link>
 
         <div className="relative z-[80] flex items-center gap-3">

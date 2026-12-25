@@ -4,9 +4,9 @@ import { projectImages } from "./project-images.generated";
 
 export type Category =
   | "villa"
-  | "apartment"
+  | "residential"
   | "commercial"
-  | "residential";
+  | "office";
 
 export interface Img {
   src: string;

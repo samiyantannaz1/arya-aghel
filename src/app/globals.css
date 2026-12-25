@@ -674,6 +674,24 @@ body {
   }
 }
 
+
+/* ---------- Project cards: desktop scroll reveal ---------- */
+
+@media (min-width: 1024px) {
+  .reveal-project {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.99);
+    transition:
+      opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-project.reveal-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
 /* ---------- کاهش انیمیشن (تنظیم سیستم کاربر) ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -910,10 +928,13 @@ min-height: 100svh;
   position: fixed;
   left: 50%;
   top: 50%;
-  font-size: clamp(20px, 5vw, 72px);
-  letter-spacing: 0.24em;
-  white-space: nowrap;
-  transform: translate(-50%, -50%) perspective(900px) rotateX(22deg) scale(1);
+  display: block;
+  width: min(72vw, 430px);
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  transform: translate(-50%, -50%) perspective(900px) rotateX(0deg) scale(1);
+  transform-origin: center center;
   transition: transform 1.7s cubic-bezier(0.77, 0, 0.18, 1);
   will-change: transform;
 }
@@ -1604,4 +1625,25 @@ html[data-intro="playing"] #site-logo-mobile {
     font-size: 15px;
     line-height: 2;
   }
+}
+/* Project cards: reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-project {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}
+
+/* Navbar brand: pure white, without metallic effects */
+#site-logo.navbar-brand-white {
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  filter: none !important;
+  text-shadow: none !important;
 }

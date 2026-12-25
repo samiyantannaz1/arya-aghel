@@ -25,7 +25,7 @@ export default function Footer() {
               className="inline-block text-xl font-light tracking-[0.18em] sm:text-2xl"
             >
               {"ARYA AGHEL"}
-              <span className="text-gold">.</span>
+             
             </Link>
 
             <p className="mt-3 text-[10px] tracking-[0.3em] text-white/50 sm:text-xs">
